@@ -2,21 +2,45 @@
 .firebase/
 firebase-debug.log
 firestore-debug.log
+.firebaserc
 
-# Node modules (if you add any tools later)
+# Sensitive configuration files
+firebase-config.js
+
+# Firebase public folder (if using root as public)
+public/
+
+# Node modules
 node_modules/
 
 # OS files
 .DS_Store
 Thumbs.db
+*.swp
+*.swo
 
 # IDE
 .vscode/
 .idea/
-*.swp
-*.swo
+*.code-workspace
 
 # Environment files
 .env
 .env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
 
