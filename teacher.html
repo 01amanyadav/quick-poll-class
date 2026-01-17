@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Polls | Teacher</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+  <div class="container teacher-container">
+    <h1>Teacher Dashboard</h1>
+
+    <section class="share-section">
+      <div class="share-container">
+        <input type="text" id="shareLink" readonly placeholder="Poll link" class="share-input" />
+        <button onclick="copyLink()" class="copy-button">Copy</button>
+      </div>
+      <div id="qrCode"></div>
+    </section>
+
+    <section class="create-poll-section">
+      <input
+        type="text"
+        id="question"
+        placeholder="Question (optional)"
+      />
+
+      <div class="poll-buttons">
+      <button onclick="createPacePoll()" class="poll-type-button">Pace</button>
+      <button onclick="createYesNoPoll()" class="poll-type-button">Yes / No</button>
+      </div>
+
+      <input
+        type="text"
+        id="options"
+        placeholder="Options (comma separated)"
+      />
+      <button onclick="createMultipleChoicePoll()" class="poll-type-button">Multiple Choice</button>
+
+      <button onclick="endPoll()" class="danger-button">
+        End Poll
+      </button>
+    </section>
+
+    <section class="results-section">
+      <h2>Results</h2>
+      <div id="results" class="results-container">
+        <p class="no-poll-message">No active poll</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
